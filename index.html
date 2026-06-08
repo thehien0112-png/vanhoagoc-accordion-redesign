@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Accordion redesign — Vườn Tri Thức Việt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared/styles.css"/>
+<style>
+  .hero{background:linear-gradient(135deg,#0f1d3d 0%,#1d4ed8 100%);color:#fff;padding:60px 40px;text-align:center}
+  .hero h1{font-size:34px;font-weight:800;letter-spacing:-.5px;margin:0 0 8px}
+  .hero p{font-size:15px;opacity:.85;max-width:680px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;max-width:1100px;margin:40px auto;padding:0 20px}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:24px;transition:.15s;text-decoration:none;color:inherit;display:block}
+  .card:hover{border-color:#c7d7f2;transform:translateY(-2px);box-shadow:0 8px 26px rgba(20,40,80,.08)}
+  .card .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:14px;font-size:24px}
+  .card h3{font-size:17px;font-weight:700;margin:0 0 6px;color:var(--ink)}
+  .card p{font-size:13.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+  .card .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--blue-700);font-weight:700}
+  .badge{background:var(--blue-50);padding:3px 9px;border-radius:20px}
+  .footnote{text-align:center;color:var(--muted);font-size:13px;padding:20px;max-width:680px;margin:0 auto 40px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Vườn Tri Thức Việt — Accordion Redesign</h1>
+  <p>Các luồng form nhiều bước được thiết kế lại theo dạng accordion dọc: mỗi bước hoàn thành tự thu gọn thành dòng tóm tắt, vẫn có thể bấm vào để xem/sửa.</p>
+</header>
+
+<div class="grid">
+
+  <a class="card" href="ai-tao-bai-hoc/Tạo bài học bằng AI.html">
+    <div class="ic" style="background:linear-gradient(135deg,#3b82f6,#6d5cf6)">✨</div>
+    <h3>Tạo bài học bằng AI</h3>
+    <p>Tạo nhiều bài giảng từ file phân phối chương trình bằng AI. Nguồn dữ liệu → Chọn tiết → Loại bài giảng → Xác nhận.</p>
+    <div class="meta">
+      <span class="badge">4 bước</span>
+      <span>Wizard modal · Tool editor</span>
+    </div>
+  </a>
+
+  <a class="card" href="tao-su-kien/Tạo sự kiện.html">
+    <div class="ic" style="background:#ea580c">📅</div>
+    <h3>Thêm Sự kiện</h3>
+    <p>Tạo sự kiện học tập có cấu hình thời gian, lượt chơi và chọn bài tập theo dạng cây phụ thuộc App đã chọn.</p>
+    <div class="meta">
+      <span class="badge">5 bước</span>
+      <span>Trang riêng · Sự kiện</span>
+    </div>
+  </a>
+
+  <a class="card" href="them-giao-vien/Thêm Giáo viên.html">
+    <div class="ic" style="background:#16a34a">👨‍🏫</div>
+    <h3>Thêm Quản lý / Giáo viên</h3>
+    <p>Tạo tài khoản giáo viên với 2 cấp phân quyền: theo Lớp/Phòng ban và theo Môn học/Khóa học.</p>
+    <div class="meta">
+      <span class="badge">5 bước</span>
+      <span>Trang riêng · Quản lý</span>
+    </div>
+  </a>
+
+  <a class="card" href="them-hoc-sinh/Thêm Học sinh.html">
+    <div class="ic" style="background:#7c3aed">🎒</div>
+    <h3>Thêm Nhân viên / Học sinh</h3>
+    <p>Tạo tài khoản học sinh với chọn App và lớp/phòng ban. Đơn giản hơn — chỉ 1 cấp gán đơn vị.</p>
+    <div class="meta">
+      <span class="badge">4 bước</span>
+      <span>Trang riêng · Quản lý</span>
+    </div>
+  </a>
+
+</div>
+
+<p class="footnote">
+  Tất cả các flow đều dùng chung <code>shared/styles.css</code> và <code>shared/icons.jsx</code> — đảm bảo nhất quán về màu sắc, typography (Be Vietnam Pro), và hành vi accordion. React 18 + Babel standalone, không cần build step.
+</p>
+
+</body>
+</html>

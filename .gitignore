@@ -1,0 +1,18 @@
+# Sensitive: screenshots contain real PII (student names, phone numbers, emails)
+screenshots/
+huong-dan-su-dung.html
+
+# Raw design bundle from Claude Design — keep source-of-truth files only
+design/
+*.tar.gz
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build artifacts (none yet, but reserve)
+node_modules/
+dist/

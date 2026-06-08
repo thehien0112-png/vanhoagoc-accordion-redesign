@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tạo bài học bằng AI — Vườn Tri Thức Việt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+
+
+
+<script>
+window.PPCT = [{"tuan":1,"theme":"EM LỚN LÊN TỪNG NGÀY","entries":[{"tiet":[1,2],"name":"Đọc: Tôi là học sinh lớp 2","bai":"BÀI 1: TÔI LÀ HỌC SINH LỚP 2 (4 tiết)","note":""},{"tiet":[3],"name":"Viết: Chữ hoa A","bai":"BÀI 1: TÔI LÀ HỌC SINH LỚP 2 (4 tiết)","note":""},{"tiet":[4],"name":"Nói và nghe: Những ngày hè của em","bai":"BÀI 1: TÔI LÀ HỌC SINH LỚP 2 (4 tiết)","note":""},{"tiet":[5,6],"name":"Đọc: Ngày hôm qua đâu rồi?","bai":"BÀI 2: NGÀY HÔM QUA ĐÂU RỒI (6 tiết)","note":""},{"tiet":[7],"name":"Viết: Nghe -viết: Ngày hôm qua đâu rồi?","bai":"BÀI 2: NGÀY HÔM QUA ĐÂU RỒI (6 tiết)","note":"Bảng chữ cái"},{"tiet":[8],"name":"Luyện từ và câu","bai":"BÀI 2: NGÀY HÔM QUA ĐÂU RỒI (6 tiết)","note":"Từ ngữ chỉ sự vật, hoạt động. Câu giới thiệu"},{"tiet":[9,10],"name":"Luyện viết đoạn: Viết đoạn văn giới thiệu về bản thân Đọc mở rộng","bai":"BÀI 2: NGÀY HÔM QUA ĐÂU RỒI (6 tiết)","note":""}]},{"tuan":2,"theme":"EM LỚN LÊN TỪNG NGÀY","entries":[{"tiet":[11,12],"name":"Đọc: Niềm vui của Bi và Bống","bai":"BÀI 3: NIỀM VUI CỦA BI VÀ BỐNG (4 tiết)","note":""},{"tiet":[13],"name":"Viết: Chữ hoa Ă, Â","bai":"BÀI 3: NIỀM VUI CỦA BI VÀ BỐNG (4 tiết)","note":""},{"tiet":[14],"name":"Nói và nghe: Kể chuyện Niềm vui của Bi và Bống","bai":"BÀI 3: NIỀM VUI CỦA BI VÀ BỐNG (4 tiết)","note":""},{"tiet":[15,16],"name":"Đọc: Làm việc thật là vui","bai":"BÀI 4: LÀM VIỆC THẬT LÀ VUI (6 tiết)","note":""},{"tiet":[17],"name":"Viết: Nghe -viết: Làm việc thật là vui","bai":"BÀI 4: LÀM VIỆC THẬT LÀ VUI (6 tiết)","note":"Bảng chữ cái"},{"tiet":[18],"name":"Luyện từ và câu","bai":"BÀI 4: LÀM VIỆC THẬT LÀ VUI (6 tiết)","note":"Từ ngữ chỉ sự vật, hoạt động. Câu nêu hoạt động"},{"tiet":[19,20],"name":"Luyện viết đoạn: Viết đoạn văn kể một việc làm ở nhà Đọc mở rộng","bai":"BÀI 4: LÀM VIỆC THẬT LÀ VUI (6 tiết)","note":""}]},{"tuan":3,"theme":"EM LỚN LÊN TỪNG NGÀY","entries":[{"tiet":[21,22],"name":"Đọc: Em có xinh không?","bai":"BÀI 5: EM CÓ XINH KHÔNG? (4 tiết)","note":""},{"tiet":[23],"name":"Viết: Chữ hoa B","bai":"BÀI 5: EM CÓ XINH KHÔNG? (4 tiết)","note":""},{"tiet":[24],"name":"Nói và nghe: Kể chuyện Em có xinh không?","bai":"BÀI 5: EM CÓ XINH KHÔNG? (4 tiết)","note":""},{"tiet":[25,26],"name":"Đọc: Một giờ học","bai":"BÀI 6: MỘT GIỜ HỌC (6 tiết)","note":""},{"tiet":[27],"name":"Viết: Nghe -viết: Một giờ học","bai":"BÀI 6: MỘT GIỜ HỌC (6 tiết)","note":"Bảng chữ cái"},{"tiet":[28],"name":"Luyện từ và câu","bai":"BÀI 6: MỘT GIỜ HỌC (6 tiết)","note":"Từ ngữ chỉ đặc điểm; Câu nêu đặc điểm"},{"tiet":[29,30],"name":"Luyện viết đoạn: Viết đoạn văn kể việc thường làm Đọc mở rộng","bai":"BÀI 6: MỘT GIỜ HỌC (6 tiết)","note":""}]},{"tuan":4,"theme":"EM LỚN LÊN TỪNG NGÀY","entries":[{"tiet":[31,32],"name":"Đọc: Cây xấu hổ","bai":"BÀI 7: CÂY XẤU HỔ (4 tiết)","note":""},{"tiet":[33],"name":"Viết: Chữ hoa C","bai":"BÀI 7: CÂY XẤU HỔ (4 tiết)","note":""},{"tiet":[34],"name":"Nói và nghe: Kể chuyện Chú đỗ con","bai":"BÀI 7: CÂY XẤU HỔ (4 tiết)","note":""},{"tiet":[35,36],"name":"Đọc: Cầu thủ dự bị","bai":"BÀI 8: CẦU THỦ DỰ BỊ (6 tiết)","note":""},{"tiet":[37],"name":"Viết: Nghe -viết: Cầu thủ dự bị","bai":"BÀI 8: CẦU THỦ DỰ BỊ (6 tiết)","note":"Viết hoa tên người"},{"tiet":[38],"name":"Luyện từ và câu","bai":"BÀI 8: CẦU THỦ DỰ BỊ (6 tiết)","note":"Từ ngữ chỉ sự vật; Câu nêu hoạt động"},{"tiet":[39,40],"name":"Luyện viết đoạn: Viết đoạn văn kể về một hoạt động thể thao hoặc trò chơi Đọc mở rộng","bai":"BÀI 8: CẦU THỦ DỰ BỊ (6 tiết)","note":""}]},{"tuan":5,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[41,42],"name":"Đọc: Cô giáo lớp em","bai":"BÀI 9: CÔ GIÁO LỚP EM (4 tiết)","note":""},{"tiet":[43],"name":"Viết: Chữ hoa D","bai":"BÀI 9: CÔ GIÁO LỚP EM (4 tiết)","note":""},{"tiet":[44],"name":"Nói và nghe: Kể chuyện Cậu bé ham học","bai":"BÀI 9: CÔ GIÁO LỚP EM (4 tiết)","note":""},{"tiet":[45,46],"name":"Đọc: Thời khóa biểu","bai":"BÀI 10: THỜI KHÓA BIỂU (6 tiết)","note":""},{"tiet":[47],"name":"Viết: Nghe -viết: Thời khóa biểu","bai":"BÀI 10: THỜI KHÓA BIỂU (6 tiết)","note":"Phân biệt: c/k, ch/tr. v/d"},{"tiet":[48],"name":"Luyện từ và câu","bai":"BÀI 10: THỜI KHÓA BIỂU (6 tiết)","note":"Từ ngữ chỉ sự vật, hoạt động; Câu nêu hoạt động"},{"tiet":[49,50],"name":"Luyện viết đoạn: Viết thời gian biểu Đọc mở rộng","bai":"BÀI 10: THỜI KHÓA BIỂU (6 tiết)","note":""}]},{"tuan":6,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[53],"name":"Viết: Chữ hoa Đ","bai":"BÀI 11: CÁI TRỐNG TRƯỜNG EM (4 tiết)","note":""},{"tiet":[54],"name":"Nói và nghe: Ngôi trường của em","bai":"BÀI 11: CÁI TRỐNG TRƯỜNG EM (4 tiết)","note":""},{"tiet":[55,56],"name":"Đọc: Danh sách học sinh","bai":"BÀI 12: DANH SÁCH HỌC SINH (6 tiết)","note":""},{"tiet":[57],"name":"Viết: Nghe -viết: Cái trống trường em","bai":"BÀI 12: DANH SÁCH HỌC SINH (6 tiết)","note":"Phân biệt: g/gh, s/x, hỏi/ngã"},{"tiet":[58],"name":"Luyện từ và câu","bai":"BÀI 12: DANH SÁCH HỌC SINH (6 tiết)","note":"Từ ngữ chỉ sự vật, đặc điểm; Câu nêu đặc điểm"},{"tiet":[59,60],"name":"Luyện viết đoạn: Lập danh sách học sinh (tổ) Đọc mở rộng","bai":"BÀI 12: DANH SÁCH HỌC SINH (6 tiết)","note":""}]},{"tuan":7,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[61,62],"name":"Đọc: Yêu lắm trường ơi!","bai":"BÀI 13: YÊU LẮM TRƯỜNG ƠI (4 tiết)","note":""},{"tiet":[63],"name":"Viết: Chữ hoa E, Ê","bai":"BÀI 13: YÊU LẮM TRƯỜNG ƠI (4 tiết)","note":""},{"tiet":[64],"name":"Nói và nghe: Kể chuyện Bữa ăn trưa","bai":"BÀI 13: YÊU LẮM TRƯỜNG ƠI (4 tiết)","note":""},{"tiet":[65,66],"name":"Đọc: Em học vẽ","bai":"BÀI 14: EM HỌC VẼ (6 tiết)","note":""},{"tiet":[67],"name":"Viết: Nghe -viết: Em học vẽ","bai":"BÀI 14: EM HỌC VẼ (6 tiết)","note":"Phân biệt: ng/ngh, r/d/gi, an/ang"},{"tiet":[68],"name":"Luyện từ và câu","bai":"BÀI 14: EM HỌC VẼ (6 tiết)","note":"Từ ngữ chỉ sự vật; Dấu chấm, dấu chấm hỏi"},{"tiet":[69,70],"name":"Luyện viết đoạn: Viết đoạn văn giới thiệu một đồ vật Đọc mở rộng","bai":"BÀI 14: EM HỌC VẼ (6 tiết)","note":""}]},{"tuan":8,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[71,72],"name":"Đọc: Cuốn sách của em","bai":"BÀI 15: CUỐN SÁCH CỦA EM (4 tiết)","note":""},{"tiet":[73],"name":"Viết: Chữ hoa G","bai":"BÀI 15: CUỐN SÁCH CỦA EM (4 tiết)","note":""},{"tiet":[74],"name":"Nói và nghe: Kể chuyện Họa mi, vẹt và quạ","bai":"BÀI 15: CUỐN SÁCH CỦA EM (4 tiết)","note":""},{"tiet":[75,76],"name":"Đọc: Khi trang sách mở ra","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":""},{"tiet":[77],"name":"Viết: Nghe -viết: Khi trang sách mở ra","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":"Viết hoa tên người - Phân biệt: l/n, ăn/ăng, ân/âng"},{"tiet":[78],"name":"Luyện từ và câu","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":"Từ ngữ chỉ đặc điểm; Câu nêu đặc điểm; Dấu chấm, dấu chấm hỏi"},{"tiet":[79,80],"name":"Luyện viết đoạn: Viết đoạn văn tả đồ dùng học tập Đọc mở rộng","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":"ÔN TẬP GIỮA HỌC KÌ 1 (10 tiết)"}]},{"tuan":9,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[83],"name":"Ôn tập tiết (3+4)","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":""},{"tiet":[85],"name":"Ôn tập tiết (5+6)","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":""},{"tiet":[87],"name":"Ôn tập tiết (7+8)","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":""},{"tiet":[89],"name":"Ôn tập tiết (9+10)","bai":"BÀI 16: KHI TRANG SÁCH MỞ RA (6 tiết)","note":""}]},{"tuan":10,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[91,92],"name":"Đọc: Gọi bạn","bai":"BÀI 17: GỌI BẠN (4 tiết)","note":""},{"tiet":[93],"name":"Viết: Chữ hoa H","bai":"BÀI 17: GỌI BẠN (4 tiết)","note":""},{"tiet":[94],"name":"Nói và nghe: Kể chuyện Gọi bạn","bai":"BÀI 17: GỌI BẠN (4 tiết)","note":""},{"tiet":[95,96],"name":"Đọc: Tớ nhớ cậu","bai":"BÀI 18: TỚ NHỚ CẬU (6 tiết)","note":""},{"tiet":[97],"name":"Viết: Nghe -viết: Tớ nhớ cậu","bai":"BÀI 18: TỚ NHỚ CẬU (6 tiết)","note":"Phân biệt: c/k, iêu/ ươu, en/eng"},{"tiet":[98],"name":"Luyện từ và câu","bai":"BÀI 18: TỚ NHỚ CẬU (6 tiết)","note":"MRVT về tình cảm bạn bè; Dấu chấm, dấu chấm hỏi, dấu chấm than"},{"tiet":[99,100],"name":"Luyện viết đoạn: Viết đoạn văn kể về một hoạt động em tham gia cùng bạn Đọc mở rộng","bai":"BÀI 18: TỚ NHỚ CẬU (6 tiết)","note":""}]},{"tuan":11,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[101,102],"name":"Đọc: Chữ A và những người bạn","bai":"BÀI 19: CHỮ A VÀ NHỮNG NGƯỜI BẠN (4 tiết)","note":""},{"tiet":[103],"name":"Viết: Chữ hoa J, K","bai":"BÀI 19: CHỮ A VÀ NHỮNG NGƯỜI BẠN (4 tiết)","note":""},{"tiet":[104],"name":"Nói và nghe: Niềm vui của em","bai":"BÀI 19: CHỮ A VÀ NHỮNG NGƯỜI BẠN (4 tiết)","note":""},{"tiet":[105,106],"name":"Đọc: Nhím nâu kết bạn","bai":"BÀI 20: NHÍM NÂU KẾT BẠN (6 tiết)","note":""},{"tiet":[107],"name":"Viết: Nghe -viết: Nhím nâu kết bạn","bai":"BÀI 20: NHÍM NÂU KẾT BẠN (6 tiết)","note":"Phân biệt: g/gh, iu/ưu,iên/iêng"},{"tiet":[108],"name":"Luyện từ và câu","bai":"BÀI 20: NHÍM NÂU KẾT BẠN (6 tiết)","note":"Từ ngữ chỉ về đặc điểm, hoạt động. Câu nêu hoạt động"},{"tiet":[109,110],"name":"Luyện viết đoạn: Viết đoạn văn kể về một giờ gia chơi Đọc mở rộng","bai":"BÀI 20: NHÍM NÂU KẾT BẠN (6 tiết)","note":""},{"tiet":[111,112],"name":"Đọc: Thả diều","bai":"BÀI 21: THẢ DIỀU (4 tiết)","note":""}]},{"tuan":12,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[114],"name":"Nói và nghe: Kể chuyện Chúng mình là bạn","bai":"BÀI 21: THẢ DIỀU (4 tiết)","note":""},{"tiet":[115,116],"name":"Đọc: Tớ là lê - gô","bai":"BÀI 22: TỚ LÀ LÊ - GÔ (6 tiết)","note":""},{"tiet":[117],"name":"Viết: Nghe -viết: Đồ chơi yêu thích","bai":"BÀI 22: TỚ LÀ LÊ - GÔ (6 tiết)","note":"Phân biệt: ng/ngh, ch/tr, uôn/uông"},{"tiet":[118],"name":"Luyện từ và câu","bai":"BÀI 22: TỚ LÀ LÊ - GÔ (6 tiết)","note":"Từ ngữ chỉ sự vật; Câu nêu đặc điểm"},{"tiet":[119,120],"name":"Luyện viết đoạn: Viết đoạn văn giới thiệu một đồ chơi Đọc mở rộng","bai":"BÀI 22: TỚ LÀ LÊ - GÔ (6 tiết)","note":""}]},{"tuan":13,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[121,122],"name":"Đọc: Rồng rắn lên mây","bai":"BÀI 23: RỒNG RẮN LÊN MÂY (4 tiết)","note":""},{"tiet":[123],"name":"Viết: Chữ hoa M","bai":"BÀI 23: RỒNG RẮN LÊN MÂY (4 tiết)","note":""},{"tiet":[124],"name":"Nói và nghe: Kể chuyện Búp bê biết khóc","bai":"BÀI 23: RỒNG RẮN LÊN MÂY (4 tiết)","note":""},{"tiet":[125,126],"name":"Đọc: Nặn đồ chơi","bai":"BÀI 24: NẶN ĐỒ CHƠI (6 tiết)","note":""},{"tiet":[127],"name":"Viết: Nghe -viết: Nặn đồ chơi","bai":"BÀI 24: NẶN ĐỒ CHƠI (6 tiết)","note":"Phân biệt: d/gi, s/x, ươn/ương"},{"tiet":[128],"name":"Luyện từ và câu","bai":"BÀI 24: NẶN ĐỒ CHƠI (6 tiết)","note":"Dấu phẩy"},{"tiet":[129,130],"name":"Luyện viết đoạn: Viết đoạn văn tả đồ chơi Đọc mở rộng","bai":"BÀI 24: NẶN ĐỒ CHƠI (6 tiết)","note":""}]},{"tuan":14,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[131,132],"name":"Đọc: Sự tích hoa tỉ muội","bai":"BÀI 25: SỰ TÍCH HOA TỈ MUỘI (4 tiết)","note":""},{"tiet":[133],"name":"Viết: Chữ hoa N","bai":"BÀI 25: SỰ TÍCH HOA TỈ MUỘI (4 tiết)","note":""},{"tiet":[134],"name":"Nói và nghe: Kể chuyện Hai anh em","bai":"BÀI 25: SỰ TÍCH HOA TỈ MUỘI (4 tiết)","note":""},{"tiet":[135,136],"name":"Đọc: Em mang về yêu thương","bai":"BÀI 26: EM MANG VỀ YÊU THƯƠNG (6 tiết)","note":""},{"tiet":[137],"name":"Viết: Nghe -viết: Em mang về yêu thương","bai":"BÀI 26: EM MANG VỀ YÊU THƯƠNG (6 tiết)","note":"Phân biệt: iên/yêu/uyên, r/d/gi, ai/ay"},{"tiet":[138],"name":"Luyện từ và câu","bai":"BÀI 26: EM MANG VỀ YÊU THƯƠNG (6 tiết)","note":"MRVT về gia đình, từ ngữ chỉ đặc điểm; Câu nêu đặc điểm"},{"tiet":[139,140],"name":"Luyện viết đoạn: Viết đoạn văn kể một việc người thân đã làm cho em Đọc mở rộng","bai":"BÀI 26: EM MANG VỀ YÊU THƯƠNG (6 tiết)","note":""}]},{"tuan":15,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[141,142],"name":"Đọc: Mẹ","bai":"BÀI 27: MẸ (4 tiết)","note":""},{"tiet":[143],"name":"Viết: Chữ hoa O","bai":"BÀI 27: MẸ (4 tiết)","note":""},{"tiet":[144],"name":"Nói và nghe: Kể chuyện Sự tích cây vú sữa","bai":"BÀI 27: MẸ (4 tiết)","note":""},{"tiet":[145,146],"name":"Đọc: Trò chơi của bố","bai":"BÀI 28: TRÒ CHƠI CỦA BỐ (6 tiết)","note":""},{"tiet":[147],"name":"Viết: Nghe -viết: Trò chơi của bố","bai":"BÀI 28: TRÒ CHƠI CỦA BỐ (6 tiết)","note":"Viết hoa tên riêng địa lí - Phân biệt: l/n, ao/ au"},{"tiet":[148],"name":"Luyện từ và câu","bai":"BÀI 28: TRÒ CHƠI CỦA BỐ (6 tiết)","note":"MRVT về tình cảm gia đình; Dấu chấm, dấu chấm hỏi, dấu chấm than"},{"tiet":[149,150],"name":"Luyện viết đoạn: Viết đoạn văn thể hiện tình cảm đối với người thân Đọc mở rộng","bai":"BÀI 28: TRÒ CHƠI CỦA BỐ (6 tiết)","note":""}]},{"tuan":16,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[151,152],"name":"Đọc: Cánh cửa nhớ bà","bai":"BÀI 29: CÁNH CỬA NHỚ BÀ (4 tiết)","note":""},{"tiet":[153],"name":"Viết: Chữ hoa Ô, Ơ","bai":"BÀI 29: CÁNH CỬA NHỚ BÀ (4 tiết)","note":""},{"tiet":[154],"name":"Nói và nghe: Kể chuyện Bà cháu","bai":"BÀI 29: CÁNH CỬA NHỚ BÀ (4 tiết)","note":""},{"tiet":[155,156],"name":"Đọc: Thương ông","bai":"BÀI 30: THƯƠNG ÔNG (6 tiết)","note":""},{"tiet":[157],"name":"Viết: Nghe -viết: Thương ông","bai":"BÀI 30: THƯƠNG ÔNG (6 tiết)","note":"Phân biệt: ch/tr, at/ac"},{"tiet":[158],"name":"Luyện từ và câu","bai":"BÀI 30: THƯƠNG ÔNG (6 tiết)","note":"Từ chỉ sự vật, hoạt động; Câu nêu hoạt động"},{"tiet":[159,160],"name":"Luyện viết đoạn: Viết đoạn văn kể việc đã làm cùng người thân Đọc mở rộng","bai":"BÀI 30: THƯƠNG ÔNG (6 tiết)","note":""}]},{"tuan":17,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[163],"name":"Viết: Chữ hoa P","bai":"BÀI 31: ÁNH SÁNG CỦA YÊU THƯƠNG (4 tiết)","note":""},{"tiet":[164],"name":"Nói và nghe: Kể chuyện Ánh sáng của yêu thương","bai":"BÀI 31: ÁNH SÁNG CỦA YÊU THƯƠNG (4 tiết)","note":""},{"tiet":[165,166],"name":"Đọc: Chơi chong chóng","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":""},{"tiet":[167],"name":"Viết: Nghe -viết: Chơi chong chóng","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":"Phân biệt: iu/ưu; ăt/ăc, ât/âc"},{"tiet":[168],"name":"Luyện từ và câu","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":"Mở rộng vốn từ về tình cảm gia đình; Dấu phẩy"},{"tiet":[169,170],"name":"Luyện viết đoạn: Viết tin nhắn Đọc mở rộng","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":""},{"tiet":[171],"name":"ÔN TẬP VÀ ĐÁNH GIÁ CUỐI KÌ 1","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":""}]},{"tuan":18,"theme":"ĐI HỌC VUI SAO","entries":[{"tiet":[173],"name":"Ôn tập tiết (3+ 4)","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":""},{"tiet":[175],"name":"Ôn tập tiết (5+ 6)","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":""},{"tiet":[177],"name":"Ôn tập tiết (7+ 8)","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":""},{"tiet":[179],"name":"Ôn tập - Kiểm tra","bai":"BÀI 32: CHƠI CHONG CHÓNG (6 tiết)","note":""}]},{"tuan":19,"theme":"VẺ ĐẸP QUANH EM","entries":[{"tiet":[181,182],"name":"Đọc: Chuyện bốn mùa","bai":"BÀI 1: CHUYỆN BỐN MÙA (4 tiết)","note":""},{"tiet":[183],"name":"Viết: Chữ hoa Q","bai":"BÀI 1: CHUYỆN BỐN MÙA (4 tiết)","note":""},{"tiet":[184],"name":"Nói và nghe: Kể chuyện Chuyện bốn mùa","bai":"BÀI 1: CHUYỆN BỐN MÙA (4 tiết)","note":""},{"tiet":[185,186],"name":"Đọc: Mùa nước nổi","bai":"BÀI 2: MÙA NƯỚC NỔI (6 tiết)","note":""},{"tiet":[187],"name":"Viết: Nghe -viết: Mùa nước nổi","bai":"BÀI 2: MÙA NƯỚC NỔI (6 tiết)","note":"Phân biệt: c/k, ch/tr, ac/at"},{"tiet":[188],"name":"Luyện từ và câu","bai":"BÀI 2: MÙA NƯỚC NỔI (6 tiết)","note":"Mở rộng vốn từ về các mùa; Dấu chấm, dấu chấm hỏi"},{"tiet":[189,190],"name":"Luyện viết đoạn: Viết đoạn văn tả một đồ vật Đọc mở rộng","bai":"BÀI 2: MÙA NƯỚC NỔI (6 tiết)","note":""}]},{"tuan":20,"theme":"VẺ ĐẸP QUANH EM","entries":[{"tiet":[191,192],"name":"Đọc: Họa mi hót","bai":"BÀI 3: HỌA MI HÓT (4 tiết)","note":""},{"tiet":[193],"name":"Viết: Chữ hoa R","bai":"BÀI 3: HỌA MI HÓT (4 tiết)","note":""},{"tiet":[194],"name":"Nói và nghe: Kể chuyện Hồ nước và mây","bai":"BÀI 3: HỌA MI HÓT (4 tiết)","note":""},{"tiet":[195,196],"name":"Đọc: Tết đến rồi","bai":"BÀI 4: TẾT ĐẾN RỒI (6 tiết)","note":""},{"tiet":[197],"name":"Viết: Nghe -viết: Tết đến rồi","bai":"BÀI 4: TẾT ĐẾN RỒI (6 tiết)","note":"Phân biệt: g/gh, s/x, ut/uc"},{"tiet":[198],"name":"Luyện từ và câu","bai":"BÀI 4: TẾT ĐẾN RỒI (6 tiết)","note":"Mở rộng vốn từ về ngày Tết; Câu nêu hoạt động"},{"tiet":[199,200],"name":"Luyện viết đoạn: Viết thiệp chúc Tết Đọc mở rộng","bai":"BÀI 4: TẾT ĐẾN RỒI (6 tiết)","note":""}]},{"tuan":21,"theme":"VẺ ĐẸP QUANH EM","entries":[{"tiet":[201,202],"name":"Đọc: Giọt nước và biển lớn","bai":"BÀI 5: GIỌT NƯỚC VÀ BIỂN LỚN (4 tiết)","note":""},{"tiet":[203],"name":"Viết: Chữ hoa S","bai":"BÀI 5: GIỌT NƯỚC VÀ BIỂN LỚN (4 tiết)","note":""},{"tiet":[204],"name":"Nói và nghe: Kể chuyện Chiếc đèn lồng","bai":"BÀI 5: GIỌT NƯỚC VÀ BIỂN LỚN (4 tiết)","note":""},{"tiet":[205,206],"name":"Đọc: Mùa vàng","bai":"BÀI 6: MÙA VÀNG (6 tiết)","note":""},{"tiet":[207],"name":"Viết: Nghe -viết: Mùa vàng","bai":"BÀI 6: MÙA VÀNG (6 tiết)","note":"Phân biệt: ng/ngh, r/d/gi, ưc/ưt"},{"tiet":[208],"name":"Luyện từ và câu","bai":"BÀI 6: MÙA VÀNG (6 tiết)","note":"Mở rộng vốn từ về cây cối; Câu nêu hoạt động"},{"tiet":[209,210],"name":"Luyện viết đoạn: Viết đoạn văn kể về việc chăm sóc cây cối Đọc mở rộng","bai":"BÀI 6: MÙA VÀNG (6 tiết)","note":""}]},{"tuan":22,"theme":"VẺ ĐẸP QUANH EM","entries":[{"tiet":[211,212],"name":"Đọc: Hạt thóc","bai":"BÀI 7: HẠT THÓC (4 tiết)","note":""},{"tiet":[213],"name":"Viết: Chữ hoa T","bai":"BÀI 7: HẠT THÓC (4 tiết)","note":""},{"tiet":[214],"name":"Nói và nghe: Kể chuyện Sự tích cây khoai lang","bai":"BÀI 7: HẠT THÓC (4 tiết)","note":""},{"tiet":[215,216],"name":"Đọc: Lũy tre","bai":"BÀI 8: LŨY TRE (6 tiết)","note":""},{"tiet":[217],"name":"Viết: Nghe -viết: Lũy tre","bai":"BÀI 8: LŨY TRE (6 tiết)","note":"Phân biệt: uynh/uych, l/n, iêt/iêc"},{"tiet":[218],"name":"Luyện từ và câu","bai":"BÀI 8: LŨY TRE (6 tiết)","note":"Mở rộng vốn từ về thiên nhiên; Câu nêu đặc điểm"},{"tiet":[219,220],"name":"Luyện viết đoạn: Viết đoạn văn kể lại một sự việc đã chứng kiến hoặc tham gia Đọc mở rộng","bai":"BÀI 8: LŨY TRE (6 tiết)","note":""}]},{"tuan":23,"theme":"HÀNH TINH XANH CỦA EM","entries":[{"tiet":[223],"name":"Viết: Chữ hoa U, Ư","bai":"BÀI 9: VÈ CHIM (4 tiết)","note":""},{"tiet":[224],"name":"Nói và nghe: Kể chuyện Cảm ơn họa mi","bai":"BÀI 9: VÈ CHIM (4 tiết)","note":""},{"tiet":[225,226],"name":"Đọc: Khủng Long","bai":"BÀI 10: KHỦNG LONG (6 tiết)","note":""},{"tiet":[227],"name":"Viết: Nghe -viết: Khủng Long","bai":"BÀI 10: KHỦNG LONG (6 tiết)","note":"Phân biệt: uya/uyu, iêu/ươu, uôt/uôc"},{"tiet":[228],"name":"Luyện từ và câu","bai":"BÀI 10: KHỦNG LONG (6 tiết)","note":"MRVT về muông thú; Dấu chấm, dấu chấm hỏi, dấu chấm than"},{"tiet":[229,230],"name":"Luyện viết đoạn: Viết đoạn văn giới thiệu tranh ảnh về một con vật Đọc mở rộng","bai":"BÀI 10: KHỦNG LONG (6 tiết)","note":""}]},{"tuan":24,"theme":"HÀNH TINH XANH CỦA EM","entries":[{"tiet":[231,232],"name":"Đọc: Sự tích cây thì là","bai":"BÀI 11: SỰ TÍCH CÂY THÌ LÀ (4 tiết)","note":""},{"tiet":[233],"name":"Viết: Chữ hoa V","bai":"BÀI 11: SỰ TÍCH CÂY THÌ LÀ (4 tiết)","note":""},{"tiet":[234],"name":"Nói và nghe: Kể chuyện Sự tích cây thì là","bai":"BÀI 11: SỰ TÍCH CÂY THÌ LÀ (4 tiết)","note":""},{"tiet":[235,236],"name":"Đọc: Bờ tre đón khách","bai":"BÀI 12: BỜ TRE ĐÓN KHÁCH (6 tiết)","note":""},{"tiet":[237],"name":"Viết: Nghe -viết: Bờ tre đón khánh","bai":"BÀI 12: BỜ TRE ĐÓN KHÁCH (6 tiết)","note":"Phân biệt: d/gi, iu.ưu, ươc/ươt"},{"tiet":[238],"name":"Luyện từ và câu","bai":"BÀI 12: BỜ TRE ĐÓN KHÁCH (6 tiết)","note":"Mở rộng vốn từ về vật nuôi; Câu nêu đặc điểm của các loài vật"},{"tiet":[239,240],"name":"Luyện viết đoạn: Viết đoạn văn kể về hoạt động của con vật Đọc mở rộng","bai":"BÀI 12: BỜ TRE ĐÓN KHÁCH (6 tiết)","note":""}]},{"tuan":25,"theme":"HÀNH TINH XANH CỦA EM","entries":[{"tiet":[241,242],"name":"Đọc: Tiếng chổi tre","bai":"BÀI 12: BỜ TRE ĐÓN KHÁCH (6 tiết)","note":""},{"tiet":[243],"name":"Viết: Chữ hoa X","bai":"BÀI 12: BỜ TRE ĐÓN KHÁCH (6 tiết)","note":""},{"tiet":[244],"name":"Nói và nghe: Kể chuyện Hạt giống nhỏ","bai":"BÀI 12: BỜ TRE ĐÓN KHÁCH (6 tiết)","note":""},{"tiet":[245,246],"name":"Đọc: Cỏ non cười rồi","bai":"BÀI 14: CỎ NON CƯỜI RỒI (6 tiết)","note":""},{"tiet":[247],"name":"Viết: Nghe -viết: Cỏ non cười rồi","bai":"BÀI 14: CỎ NON CƯỜI RỒI (6 tiết)","note":"Phân biệt: ng/ngh, tr/ch, êt/êch"},{"tiet":[248],"name":"Luyện từ và câu","bai":"BÀI 14: CỎ NON CƯỜI RỒI (6 tiết)","note":"Mở rộng vốn từ bảo vệ môi trường. Dấu phẩy"},{"tiet":[249,250],"name":"Luyện viết đoạn: Viết xin lỗi Đọc mở rộng","bai":"BÀI 14: CỎ NON CƯỜI RỒI (6 tiết)","note":""}]},{"tuan":26,"theme":"HÀNH TINH XANH CỦA EM","entries":[{"tiet":[251,252],"name":"Đọc: Những con sao biển","bai":"BÀI 15: NHỮNG CON SAO BIỂN (4 tiết)","note":""},{"tiet":[253],"name":"Viết: Chữ hoa Y","bai":"BÀI 15: NHỮNG CON SAO BIỂN (4 tiết)","note":""},{"tiet":[254],"name":"Nói và nghe: Bảo vệ môi trường","bai":"BÀI 15: NHỮNG CON SAO BIỂN (4 tiết)","note":""},{"tiet":[255,256],"name":"Đọc: Tạm biệt cánh cam","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":""},{"tiet":[257],"name":"Viết: Nghe -viết: Tạm biệt cánh cam","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":"Phân biệt: oanh/oach, s/x, dấu hỏi/dấu ngã"},{"tiet":[258],"name":"Luyện từ và câu","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":"Mở rộng vốn từ về các loài vật nhỏ bé; Dấu chấm, dấu chấm hỏi"},{"tiet":[259,260],"name":"Luyện viết đoạn: Viết đoạn văn kể về việc làm bảo vệ môi trường Đọc mở rộng","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":"ÔN TẬP GIỮA HỌC KÌ 2 (10 tiết)"}]},{"tuan":27,"theme":"HÀNH TINH XANH CỦA EM","entries":[{"tiet":[263],"name":"Ôn tập tiết (3 + 4)","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":""},{"tiet":[265],"name":"Ôn tập tiết (5 + 6)","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":""},{"tiet":[267],"name":"Ôn tập tiết (7 + 8)","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":""},{"tiet":[269],"name":"Ôn tập tiết (9 + 10)","bai":"BÀI 16: TẠM BIỆT CÁCH CAM (6 tiết)","note":""}]},{"tuan":28,"theme":"GIAO TIẾP VÀ KẾT NỐI","entries":[{"tiet":[271,272],"name":"Đọc: Những cách chào độc đáo","bai":"BÀI 17: NHỮNG CÁNH CHÀO ĐỘC ĐÁO (4 tiết)","note":""},{"tiet":[273],"name":"Viết: Chữ hoa","bai":"BÀI 17: NHỮNG CÁNH CHÀO ĐỘC ĐÁO (4 tiết)","note":""},{"tiet":[274],"name":"Nói và nghe: Kể chuyện Lớp học viết thư","bai":"BÀI 17: NHỮNG CÁNH CHÀO ĐỘC ĐÁO (4 tiết)","note":""},{"tiet":[275,276],"name":"Đọc: Thư viện biết đi","bai":"BÀI 18: THƯ VIỆN BIẾT ĐI (6 tiết)","note":""},{"tiet":[277],"name":"Viết: Nghe -viết: Thư viện biết đi","bai":"BÀI 18: THƯ VIỆN BIẾT ĐI (6 tiết)","note":"Phân biệt: d/gi, ch/tr, dấu hỏi/dấu ngã"},{"tiet":[278],"name":"Luyện từ và câu","bai":"BÀI 18: THƯ VIỆN BIẾT ĐI (6 tiết)","note":"Mở rộng vốn từ chỉ đặc điểm; Dấu chấm, dấu phẩy, dấu chấm than"},{"tiet":[279,280],"name":"Luyện viết đoạn: Viết đoạn văn giới thiệu một đồ dùng học tập Đọc mở rộng","bai":"BÀI 18: THƯ VIỆN BIẾT ĐI (6 tiết)","note":""}]},{"tuan":29,"theme":"GIAO TIẾP VÀ KẾT NỐI","entries":[{"tiet":[281,282],"name":"Đọc: Cảm ơn anh hà mã","bai":"BÀI 19: CẢM ƠN ANH HÀ MÃ (4 tiết)","note":""},{"tiet":[283],"name":"Viết: Chữ hoa","bai":"BÀI 19: CẢM ƠN ANH HÀ MÃ (4 tiết)","note":""},{"tiet":[284],"name":"Nói và nghe: Kể chuyện Cảm ơn anh hà mã","bai":"BÀI 19: CẢM ƠN ANH HÀ MÃ (4 tiết)","note":""},{"tiet":[285,286],"name":"Đọc: Từ chú bồ câu đến in-tơ-net","bai":"BÀI 20: TỪ CHÚ BỒ CÂU ĐẾN IN-TƠ-NET (6 tiết","note":""},{"tiet":[287],"name":"Viết: Nghe -viết: Từ chú bồ câu đến in-tơ-net","bai":"BÀI 20: TỪ CHÚ BỒ CÂU ĐẾN IN-TƠ-NET (6 tiết","note":"Phân biệt: eo/oe, l/n, ên/ênh"},{"tiet":[288],"name":"Luyện từ và câu","bai":"BÀI 20: TỪ CHÚ BỒ CÂU ĐẾN IN-TƠ-NET (6 tiết","note":"Mở rộng vốn từ về giao tiếp kết nối; Dấu chấm, dấu phẩy"},{"tiet":[289,290],"name":"Luyện viết đoạn: Viết đoạn văn tả một đồ dùng trong gia đình Đọc mở rộng","bai":"BÀI 20: TỪ CHÚ BỒ CÂU ĐẾN IN-TƠ-NET (6 tiết","note":""}]},{"tuan":30,"theme":"CON NGƯỜI VIỆT NAM","entries":[{"tiet":[291,292],"name":"Đọc: Mai An Tiêm","bai":"BÀI 21: MAI AN TIÊM (4 tiết)","note":""},{"tiet":[293],"name":"Viết: Chữ hoa","bai":"BÀI 21: MAI AN TIÊM (4 tiết)","note":""},{"tiet":[294],"name":"Nói và nghe: Kể chuyện Mai An Tiêm","bai":"BÀI 21: MAI AN TIÊM (4 tiết)","note":""},{"tiet":[295,296],"name":"Đọc: Thư gửi bố ngoài đảo","bai":"BÀI 22: THƯ GỬI BỐ NGOÀI ĐẢO (6 tiết)","note":""},{"tiet":[297],"name":"Viết: Nghe -viết: Thư gửi bố ngoài đảo","bai":"BÀI 22: THƯ GỬI BỐ NGOÀI ĐẢO (6 tiết)","note":"Phân biệt: d/gi, s/x, ip/iêp"},{"tiet":[298],"name":"Luyện từ và câu","bai":"BÀI 22: THƯ GỬI BỐ NGOÀI ĐẢO (6 tiết)","note":"Mở rộng vốn từ nghề nghiệp; Câu nêu hoạt động của con người"},{"tiet":[299,300],"name":"Luyện viết đoạn: Viết lời cảm ơn các chú bộ đội hải quân Đọc mở rộng","bai":"BÀI 22: THƯ GỬI BỐ NGOÀI ĐẢO (6 tiết)","note":""}]},{"tuan":31,"theme":"CON NGƯỜI VIỆT NAM","entries":[{"tiet":[303],"name":"Viết: Chữ hoa","bai":"BÀI 23: BÓP NÁT QUẢ CAM (4 tiết)","note":""},{"tiet":[304],"name":"Nói và nghe: Kể chuyện Bóp nát quả cam","bai":"BÀI 23: BÓP NÁT QUẢ CAM (4 tiết)","note":""},{"tiet":[305,306],"name":"Đọc: Chiếc rễ đa tròn","bai":"BÀI 24: CHIẾC RỄ ĐA TRÒN (6 tiết)","note":""},{"tiet":[307],"name":"Viết: Nghe -viết: Chiếc rễ đa tròn","bai":"BÀI 24: CHIẾC RỄ ĐA TRÒN (6 tiết)","note":"Viết hoa tên riêng người - Phân biệt: iu/ưu, im/iêm"},{"tiet":[308],"name":"Luyện từ và câu","bai":"BÀI 24: CHIẾC RỄ ĐA TRÒN (6 tiết)","note":"Mở rộng vốn từ về Bác Hồ; Câu nêu đặc điểm"},{"tiet":[309,310],"name":"Luyện viết đoạn: Viết đoạn văn kể về một sự việc Đọc mở rộng","bai":"BÀI 24: CHIẾC RỄ ĐA TRÒN (6 tiết)","note":""}]},{"tuan":32,"theme":"VIỆT NAM QUÊ HƯƠNG EM","entries":[{"tiet":[313],"name":"Viết: Chữ hoa","bai":"BÀI 25: ĐẤT NƯỚC CHÚNG MÌNH (4 tiết)","note":""},{"tiet":[314],"name":"Nói và nghe: Kể chuyện Thánh Gióng","bai":"BÀI 25: ĐẤT NƯỚC CHÚNG MÌNH (4 tiết)","note":""},{"tiet":[315,316],"name":"Đọc: Trên các miền đất nước","bai":"BÀI 26: TRÊN CÁC MIỀN ĐẤT NƯỚC (6 tiết)","note":""},{"tiet":[317],"name":"Viết: Nghe -viết: Trên các miền đất nước","bai":"BÀI 26: TRÊN CÁC MIỀN ĐẤT NƯỚC (6 tiết)","note":"Viết hoa tên địa lí; Phân biệt: ch/tr, iu/iêu"},{"tiet":[318],"name":"Luyện từ và câu","bai":"BÀI 26: TRÊN CÁC MIỀN ĐẤT NƯỚC (6 tiết)","note":"Mở rộng vốn từ về sản phẩm các miền đất nước; Câu giới thiệu"},{"tiet":[319,320],"name":"Luyện viết đoạn: Viết đoạn văn giới thiệu một sản phẩm được làm từ tre hoặc gỗ Đọc mở rộng","bai":"BÀI 26: TRÊN CÁC MIỀN ĐẤT NƯỚC (6 tiết)","note":""}]},{"tuan":33,"theme":"VIỆT NAM QUÊ HƯƠNG EM","entries":[{"tiet":[321,322],"name":"Đọc: Chuyện quả bầu","bai":"BÀI 27: CHUYỆN QUẢ BẦU (4 tiết)","note":""},{"tiet":[323],"name":"Viết: Chữ hoa","bai":"BÀI 27: CHUYỆN QUẢ BẦU (4 tiết)","note":""},{"tiet":[323],"name":"Nói và nghe: Kể chuyện Chuyện quả bầu","bai":"BÀI 27: CHUYỆN QUẢ BẦU (4 tiết)","note":""},{"tiet":[325,326],"name":"Đọc: Khám phá đáy biển ở Trường Sa","bai":"BÀI 28: KHÁM PHÁ ĐÁY BIỂN Ở TRƯỜNG SA (6 tiết)","note":""},{"tiet":[327],"name":"Viết: Nghe -viết: Khám phá đáy biển ở Trường Sa","bai":"BÀI 28: KHÁM PHÁ ĐÁY BIỂN Ở TRƯỜNG SA (6 tiết)","note":"Phân biệt: it/uyt, ươu/iêu, in/inh"},{"tiet":[328],"name":"Luyện từ và câu","bai":"BÀI 28: KHÁM PHÁ ĐÁY BIỂN Ở TRƯỜNG SA (6 tiết)","note":"Mở rộng vốn từ về các loài vật dưới biển; Dấu chấm, dấu phẩy"},{"tiet":[329,330],"name":"Luyện viết đoạn: Viết đoạn văn kể sự việc chứng kiến, tham gia Đọc mở rộng","bai":"BÀI 28: KHÁM PHÁ ĐÁY BIỂN Ở TRƯỜNG SA (6 tiết)","note":""}]},{"tuan":34,"theme":"VIỆT NAM QUÊ HƯƠNG EM","entries":[{"tiet":[331,332],"name":"Đọc: Hồ Gươm","bai":"BÀI 29: HỒ GƯƠM (4 tiết)","note":""},{"tiet":[333],"name":"Viết: Chữ hoa","bai":"BÀI 29: HỒ GƯƠM (4 tiết)","note":""},{"tiet":[334],"name":"Nói và nghe: Nói về quê hương, đất nước em","bai":"BÀI 29: HỒ GƯƠM (4 tiết)","note":""},{"tiet":[335,336],"name":"Đọc: Cánh đồng quê em","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":""},{"tiet":[337],"name":"Viết: Nghe -viết: Cánh đồng quê em","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":"Viết hoa tên địa lí; Phân biệt: r/d/gi, dấu hỏi/dấu ngã"},{"tiet":[338],"name":"Luyện từ và câu","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":"Mở rộng vốn từ về nghề nghiệp; Câu nêu hoạt động, công việc"},{"tiet":[339,340],"name":"Luyện viết đoạn: Viết đoạn văn kể công việc của người thân Đọc mở rộng","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":""}]},{"tuan":35,"theme":"ÔN TẬP VÀ ĐÁNH GIÁ CUỐI HỌC KÌ 2","entries":[{"tiet":[343],"name":"Ôn tập tiết (3 + 4)","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":""},{"tiet":[345],"name":"Ôn tập tiết (5 + 6)","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":""},{"tiet":[347],"name":"Ôn tập tiết (7 + 8)","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":""},{"tiet":[349],"name":"Ôn tập - Kiểm tra","bai":"BÀI 30: CÁNH ĐỒNG QUÊ EM (6 tiết)","note":""}]}];
+
+</script>
+<script type="text/babel">
+// Lucide-style icon set (stroke). Usage: <Icon name="sparkles" size={18}/>
+const ICONS = {
+  sparkles:'M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5 10.1 7.6z M19 14l.9 2.2 2.1.8-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.8z',
+  plus:'M12 5v14 M5 12h14',
+  trash:'M3 6h18 M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2 M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6 M10 11v6 M14 11v6',
+  upload2:'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4 M7 9l5-5 5 5 M12 4v12',
+  search:'M11 19a8 8 0 100-16 8 8 0 000 16z M21 21l-4.3-4.3',
+  chevDown:'M6 9l6 6 6-6',
+  chevRight:'M9 6l6 6-6 6',
+  chevLeft:'M15 6l-6 6 6 6',
+  check:'M20 6L9 17l-5-5',
+  x:'M18 6L6 18 M6 6l12 12',
+  eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z M12 15a3 3 0 100-6 3 3 0 000 6z',
+  dots:'M12 6a1 1 0 100-2 1 1 0 000 2z M12 13a1 1 0 100-2 1 1 0 000 2z M12 20a1 1 0 100-2 1 1 0 000 2z',
+  book:'M4 19.5A2.5 2.5 0 016.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z',
+  fileSpread:'M4 3h11l5 5v13a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1z M14 3v6h6 M8 13h8 M8 17h8 M8 9h3',
+  headphones:'M3 14v-2a9 9 0 0118 0v2 M21 16a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2zM3 16a2 2 0 002 2h1v-6H5a2 2 0 00-2 2z',
+  video:'M23 7l-7 5 7 5V7z M14 5H3a2 2 0 00-2 2v10a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2z',
+  reader:'M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z',
+  puzzle:'M19.4 13a2 2 0 002 2v3a2 2 0 01-2 2h-3a2 2 0 01-2-2 1.6 1.6 0 00-3.2 0 2 2 0 01-2 2H6a2 2 0 01-2-2v-3a2 2 0 002-2 1.6 1.6 0 000-3.2 2 2 0 01-2-2V5a2 2 0 012-2h3a2 2 0 012 2 1.6 1.6 0 003.2 0 2 2 0 012-2h3a2 2 0 012 2v3a2 2 0 01-2 2 1.6 1.6 0 000 3.2z',
+  history:'M3 3v5h5 M3.05 13A9 9 0 106 5.3L3 8 M12 7v5l4 2',
+  back:'M19 12H5 M12 19l-7-7 7-7',
+  info:'M12 22a10 10 0 100-20 10 10 0 000 20z M12 16v-4 M12 8h.01',
+  warn:'M10.3 3.9 1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z M12 9v4 M12 17h.01',
+  folder:'M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z',
+  mic:'M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z M19 10v1a7 7 0 01-14 0v-1 M12 18v4 M8 22h8',
+  layers:'M12 2l9 5-9 5-9-5 9-5z M3 12l9 5 9-5 M3 17l9 5 9-5',
+  filter:'M22 3H2l8 9.5V19l4 2v-8.5z',
+  wand:'M15 4V2 M15 16v-2 M8 9h2 M20 9h2 M17.8 11.8L19 13 M15 9h0 M17.8 6.2L19 5 M3 21l9-9 M12.2 6.2L11 5',
+  edit:'M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7 M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z',
+  lock:'M5 11h14a0 0 0 010 0v9a0 0 0 010 0H5a0 0 0 010 0v-9a0 0 0 010 0z M8 11V7a4 4 0 018 0v4',
+};
+function Icon({name, size=20, stroke=2, fill=false, style, ...rest}){
+  const d = ICONS[name] || '';
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={fill?'currentColor':'none'}
+      stroke={fill?'none':'currentColor'} strokeWidth={stroke} strokeLinecap="round"
+      strokeLinejoin="round" style={{display:'block',...style}} {...rest}>
+      {d.split(' M').map((seg,i)=>(<path key={i} d={(i?'M':'')+seg}/>))}
+    </svg>
+  );
+}
+
+function Check({on, indet, size=18}){
+  return (
+    <span className={'checkbox'+(on?' checked':'')+(indet?' indet':'')}>
+      {on && <Icon name="check" size={size-5} stroke={3}/>}
+      {!on && indet && <span style={{width:9,height:2,background:'#fff',borderRadius:2}}/>}
+    </span>
+  );
+}
+
+function Toggle({on}){ return <span className={'toggle'+(on?' on':'')}/>; }
+
+function NumStepper({value, onChange, min=0, max=20}){
+  return (
+    <div className="stepper-num">
+      <button type="button" onClick={()=>onChange(Math.max(min,value-1))}>−</button>
+      <input value={value} onChange={e=>{const v=parseInt(e.target.value.replace(/\D/g,''))||0;onChange(Math.min(max,Math.max(min,v)));}}/>
+      <button type="button" onClick={()=>onChange(Math.min(max,value+1))}>+</button>
+    </div>
+  );
+}
+
+Object.assign(window, { Icon, Check, Toggle, NumStepper });
+
+</script>
+<script type="text/babel">
+// ============ Lesson type definitions ============
+const TYPES = [
+  { id:'baidoc', name:'Bài đọc', icon:'reader', color:'#2563eb',
+    sub:'Sinh nhanh, 10–30 giây', tag:'Nhanh', tagBg:'#e0edff', tagColor:'#1d63c9' },
+  { id:'sachnoi', name:'Sách nói', icon:'headphones', color:'#7c3aed',
+    sub:'Bất đồng bộ, 2–3 phút', tag:'Audio', tagBg:'#efe6ff', tagColor:'#6d28d9' },
+  { id:'video', name:'Video', icon:'video', color:'#ea580c',
+    sub:'Bất đồng bộ, 1–2 phút', tag:'Video', tagBg:'#ffe8d6', tagColor:'#c2410c' },
+  { id:'baitap', name:'Bài tập', icon:'puzzle', color:'#16a34a',
+    sub:'Câu hỏi trắc nghiệm, tự sinh', tag:'Q&A', tagBg:'#dcf5e4', tagColor:'#15803d' },
+];
+
+const defaultCfg = {
+  baidoc:  { dodai:'Vừa', hinhanh:true },
+  sachnoi: { giong:'Nữ miền Bắc', tocdo:'Vừa' },
+  video:   { thoiluong:'1–2 phút', phongcach:'Hình minh hoạ' },
+  baitap:  { mucdo:'Dễ', chon:3, sapxep:2, noi:2 },
+};
+
+// ============ Step 1 — Nguồn dữ liệu ============
+function Step1({src, setSrc}){
+  const pick = (key, label) => setSrc(s=>({...s,[key]:label}));
+  return (
+    <div>
+      <div className="sec-title">Nguồn dữ liệu</div>
+      <p className="sec-sub">Tải lên quyển sách giáo khoa và file phân phối chương trình. Hệ thống AI sẽ đọc file để liệt kê toàn bộ các tiết học.</p>
+      <div className="upload-grid">
+        <Dropzone label="Quyển sách (SGK)" hint="PDF / Word · tối đa 50MB"
+          icon="book" file={src.book} onPick={()=>pick('book','Tiếng Việt 2 - Tập 1.pdf')}
+          onClear={()=>pick('book',null)} tag="Nguồn nội dung"/>
+        <Dropzone label="File phân phối chương trình" hint="Excel (.xlsx) · bắt buộc"
+          icon="fileSpread" file={src.ppct} onPick={()=>pick('ppct','Phân phối chương trình Tiếng Việt lớp 2.xlsx')}
+          onClear={()=>pick('ppct',null)} tag="Danh sách tiết" required/>
+      </div>
+      <div className="field-row">
+        <div>
+          <label className="lbl-sm">Lớp</label>
+          <select className="ctrl" defaultValue="Lớp 2">
+            <option>Lớp 1</option><option>Lớp 2</option><option>Lớp 3</option>
+            <option>Lớp 4</option><option>Lớp 5</option>
+          </select>
+        </div>
+        <div>
+          <label className="lbl-sm">Môn học</label>
+          <select className="ctrl" defaultValue="Tiếng Việt">
+            <option>Tiếng Việt</option><option>Toán</option><option>Tự nhiên & Xã hội</option><option>Đạo đức</option>
+          </select>
+        </div>
+      </div>
+      {src.ppct && (
+        <div className="hint-line" style={{color:'#15803d',background:'#eefaf1',borderColor:'#cdeed6'}}>
+          <Icon name="check" size={16} stroke={3}/>
+          Đã đọc file — tìm thấy <b style={{margin:'0 3px'}}>{WEEKS.length} tuần</b> và <b style={{margin:'0 3px'}}>{TOTAL_ENTRIES} bài học</b>. Bấm “Tiếp tục” để chọn tiết.
+        </div>
+      )}
+    </div>
+  );
+}
+function Dropzone({label, hint, icon, file, onPick, onClear, tag, required}){
+  return (
+    <div className={'dropzone'+(file?' filled':'')} onClick={()=>!file&&onPick()}>
+      <div className="dz-icon"><Icon name={file?'check':icon} size={24} stroke={file?3:2}/></div>
+      <div className="dz-title">{label}{required&&<span style={{color:'#dc2626'}}> *</span>}</div>
+      {!file && <div className="dz-hint">{hint}</div>}
+      {!file && <div className="dz-tag">{tag}</div>}
+      {file && (
+        <div className="file-pill" onClick={e=>e.stopPropagation()}>
+          <Icon name="fileSpread" size={16}/>{file}
+          <span className="x" onClick={onClear}><Icon name="x" size={14}/></span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============ Step 2 — Chọn tiết ============
+function Step2({selected, setSelected, openWeeks, setOpenWeeks}){
+  const [q, setQ] = React.useState('');
+  const [wk, setWk] = React.useState('all');
+
+  const allKeys = React.useMemo(()=>WEEKS.flatMap((w,wi)=>w.entries.map((_,ei)=>wi+'-'+ei)),[]);
+  const visibleWeeks = WEEKS.map((w,wi)=>({w,wi}))
+    .filter(({wi})=> wk==='all' || String(WEEKS[wi].tuan)===wk)
+    .map(({w,wi})=>({
+      w, wi,
+      entries: w.entries.map((e,ei)=>({e,ei,key:wi+'-'+ei}))
+        .filter(({e})=> !q || e.name.toLowerCase().includes(q.toLowerCase()) || (e.bai||'').toLowerCase().includes(q.toLowerCase()))
+    })).filter(g=>g.entries.length>0);
+
+  const selCount = selected.size;
+  const toggle = key => setSelected(s=>{const n=new Set(s); n.has(key)?n.delete(key):n.add(key); return n;});
+  const toggleWeek = (wi, keys) => setSelected(s=>{
+    const n=new Set(s); const allOn=keys.every(k=>n.has(k));
+    keys.forEach(k=> allOn?n.delete(k):n.add(k)); return n;
+  });
+  const allOn = selected.size===allKeys.length;
+  const someOn = selected.size>0 && !allOn;
+  const toggleAll = ()=> setSelected(allOn? new Set() : new Set(allKeys));
+
+  return (
+    <div>
+      <div className="sec-title">Chọn tiết học để tạo bài giảng</div>
+      <p className="sec-sub">Toàn bộ tiết được lấy từ file phân phối chương trình. Mặc định đã chọn tất cả — bạn có thể bỏ chọn những tiết không cần.</p>
+
+      <div className="s2-bar">
+        <button className="btn btn-ghost" style={{border:'1.5px solid var(--line-2)',height:42}} onClick={toggleAll}>
+          <Check on={allOn} indet={someOn}/>{allOn?'Bỏ chọn tất cả':'Chọn tất cả'}
+        </button>
+        <input className="s2-search" placeholder="Tìm theo tên bài, dạng bài…" value={q} onChange={e=>setQ(e.target.value)}/>
+        <select className="pill-select" value={wk} onChange={e=>setWk(e.target.value)}>
+          <option value="all">Tất cả các tuần</option>
+          {WEEKS.map(w=> <option key={w.tuan} value={String(w.tuan)}>Tuần {w.tuan}</option>)}
+        </select>
+        <div className="sel-summary">Đã chọn <span className="count-chip">{selCount}/{allKeys.length}</span> bài</div>
+      </div>
+
+      <div className="lessons">
+        {visibleWeeks.map(({w,wi,entries})=>{
+          const keys = entries.map(x=>x.key);
+          const onCnt = keys.filter(k=>selected.has(k)).length;
+          const open = openWeeks.has(wi);
+          return (
+            <div className="wk" key={wi}>
+              <div className={'wk-head'+(open?' open':'')} onClick={()=>setOpenWeeks(s=>{const n=new Set(s);n.has(wi)?n.delete(wi):n.add(wi);return n;})}>
+                <span className="caret"><Icon name="chevRight" size={16}/></span>
+                <span onClick={e=>{e.stopPropagation();toggleWeek(wi,keys);}}>
+                  <Check on={onCnt===keys.length} indet={onCnt>0&&onCnt<keys.length}/>
+                </span>
+                <div>
+                  <div className="wk-name">Tuần {w.tuan}</div>
+                  <div className="wk-theme">{w.theme}</div>
+                </div>
+                <div className="wk-meta">
+                  <span className="wk-badge">{onCnt}/{keys.length} bài</span>
+                </div>
+              </div>
+              {open && entries.map(({e,key})=>(
+                <div className={'lesson-row'+(selected.has(key)?' sel':'')} key={key} onClick={()=>toggle(key)}>
+                  <Check on={selected.has(key)}/>
+                  <span className="l-tiet">Tiết {e.tiet.length>1? e.tiet[0]+'–'+e.tiet[e.tiet.length-1] : e.tiet[0]}</span>
+                  <div className="l-main">
+                    <div className="l-name">{e.name}</div>
+                    <div className="l-bai">{e.bai}</div>
+                    {e.note && <div className="l-note">{e.note}</div>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+        {visibleWeeks.length===0 && <div className="empty-note">Không tìm thấy tiết nào khớp.</div>}
+      </div>
+    </div>
+  );
+}
+
+// ============ Step 3 — Loại bài giảng ============
+function Step3({types, setTypes, cfg, setCfg}){
+  const toggle = id => setTypes(s=>{const n=new Set(s); n.has(id)?n.delete(id):n.add(id); return n;});
+  const upd = (id,patch)=> setCfg(c=>({...c,[id]:{...c[id],...patch}}));
+  return (
+    <div>
+      <div className="sec-title">Chọn loại bài giảng <span style={{fontWeight:500,color:'var(--muted)',fontSize:13.5}}>(có thể chọn nhiều)</span></div>
+      <p className="sec-sub">Mỗi tiết đã chọn sẽ được AI tạo ra theo từng loại bên dưới.</p>
+      <div className="type-grid">
+        {TYPES.map(t=>{
+          const on = types.has(t.id);
+          return (
+            <div className={'type-card'+(on?' on':'')} key={t.id} onClick={()=>toggle(t.id)}>
+              <div className="tc-head">
+                <Check on={on} size={20}/>
+                <div className="tc-ic" style={{background:t.color}}><Icon name={t.icon} size={22}/></div>
+                <div className="tc-meta">
+                  <div className="tc-name">{t.name}
+                    <span className="tc-tag" style={{background:t.tagBg,color:t.tagColor}}>{t.tag}</span></div>
+                  <div className="tc-sub">{t.sub}</div>
+                </div>
+              </div>
+              {on && <div className="tc-body" onClick={e=>e.stopPropagation()}>{renderCfg(t.id,cfg[t.id],upd)}</div>}
+            </div>
+          );
+        })}
+      </div>
+      {types.size===0 && <div className="hint-line"><Icon name="warn" size={16}/>Hãy chọn ít nhất một loại bài giảng để tiếp tục.</div>}
+    </div>
+  );
+}
+function Seg({value,options,onChange}){
+  return <div className="seg">{options.map(o=><button key={o} className={value===o?'on':''} onClick={()=>onChange(o)}>{o}</button>)}</div>;
+}
+function renderCfg(id,c,upd){
+  if(id==='baidoc') return (
+    <div className="opt-row">
+      <div className="opt-col"><div className="opt-label">Độ dài bài đọc</div><Seg value={c.dodai} options={['Ngắn','Vừa','Dài']} onChange={v=>upd('baidoc',{dodai:v})}/></div>
+      <div className="opt-col"><div className="opt-label">Hình minh hoạ</div>
+        <div className="toggle-row" onClick={()=>upd('baidoc',{hinhanh:!c.hinhanh})}><Toggle on={c.hinhanh}/> {c.hinhanh?'Có chèn hình':'Không chèn'}</div></div>
+    </div>
+  );
+  if(id==='sachnoi') return (
+    <div className="opt-row">
+      <div className="opt-col"><div className="opt-label">Giọng đọc</div><Seg value={c.giong} options={['Nữ miền Bắc','Nam miền Bắc','Nữ miền Nam']} onChange={v=>upd('sachnoi',{giong:v})}/></div>
+      <div className="opt-col"><div className="opt-label">Tốc độ</div><Seg value={c.tocdo} options={['Chậm','Vừa','Nhanh']} onChange={v=>upd('sachnoi',{tocdo:v})}/></div>
+    </div>
+  );
+  if(id==='video') return (
+    <div className="opt-row">
+      <div className="opt-col"><div className="opt-label">Thời lượng</div><Seg value={c.thoiluong} options={['1–2 phút','3–5 phút']} onChange={v=>upd('video',{thoiluong:v})}/></div>
+      <div className="opt-col"><div className="opt-label">Phong cách</div><Seg value={c.phongcach} options={['Hình minh hoạ','Hoạt hình']} onChange={v=>upd('video',{phongcach:v})}/></div>
+    </div>
+  );
+  if(id==='baitap') return (
+    <div>
+      <div className="opt-label">Mức độ</div>
+      <Seg value={c.mucdo} options={['Dễ','Trung bình','Khó']} onChange={v=>upd('baitap',{mucdo:v})}/>
+      <div className="opt-label" style={{marginTop:14}}>Số lượng câu hỏi theo loại</div>
+      <div className="qty-grid">
+        <div className="qty"><label>Chọn</label><NumStepper value={c.chon} onChange={v=>upd('baitap',{chon:v})}/></div>
+        <div className="qty"><label>Sắp xếp</label><NumStepper value={c.sapxep} onChange={v=>upd('baitap',{sapxep:v})}/></div>
+        <div className="qty"><label>Nối</label><NumStepper value={c.noi} onChange={v=>upd('baitap',{noi:v})}/></div>
+      </div>
+      <div className="formula">Tổng: {c.chon+c.sapxep+c.noi} câu hỏi / tiết</div>
+    </div>
+  );
+}
+
+// ============ Step 4 — Xác nhận & tạo ============
+function Step4({selCount, types, cfg, phase, progress, genList}){
+  const chosen = TYPES.filter(t=>types.has(t.id));
+  if(phase==='done') return (
+    <div className="done-hero">
+      <div className="ring"><Icon name="check" size={40} stroke={3}/></div>
+      <h3>Đã tạo xong {selCount*chosen.length} bài giảng!</h3>
+      <p>Các bài giảng đã được thêm vào danh sách tuần. Bạn có thể xem lại và chỉnh sửa bất cứ lúc nào.</p>
+    </div>
+  );
+  if(phase==='gen') return (
+    <div className="gen-wrap">
+      <div style={{fontWeight:700,marginBottom:6}}>Đang tạo bài giảng bằng AI…</div>
+      <div className="bar"><i style={{width:progress+'%'}}/></div>
+      {genList.map((g,i)=>(
+        <div className="gen-item" key={i}>
+          <div className="gi-ic" style={{background:g.color+'22',color:g.color}}><Icon name={g.icon} size={16}/></div>
+          <div className="gi-name">{g.label}</div>
+          {g.status==='done' ? <span className="gi-status" style={{color:'var(--ok)'}}><Icon name="check" size={16} stroke={3}/></span>
+            : g.status==='run' ? <span className="spin"/> 
+            : <span className="gi-status muted">Chờ…</span>}
+        </div>
+      ))}
+    </div>
+  );
+  // review
+  const total = selCount*chosen.length;
+  return (
+    <div>
+      <div className="sec-title">Xác nhận & tạo bài giảng</div>
+      <p className="sec-sub">Kiểm tra lại trước khi AI bắt đầu tạo.</p>
+      <div className="review-grid">
+        <div className="panel">
+          <h4><Icon name="layers" size={16}/> Tóm tắt</h4>
+          <div className="kv"><span className="k">Môn / Lớp</span><span className="v">Tiếng Việt · Lớp 2</span></div>
+          <div className="kv"><span className="k">Số tiết đã chọn</span><span className="v">{selCount} tiết</span></div>
+          <div className="kv"><span className="k">Loại bài giảng</span><span className="v">{chosen.length} loại</span></div>
+          <div className="kv"><span className="k">Nguồn</span><span className="v">SGK + File PPCT</span></div>
+          <div style={{marginTop:14}}>
+            <div className="opt-label">Các loại được chọn</div>
+            <div className="type-chips">
+              {chosen.map(t=><span className="type-chip" key={t.id} style={{background:t.color}}><Icon name={t.icon} size={14}/>{t.name}</span>)}
+            </div>
+          </div>
+        </div>
+        <div>
+          <div className="summary-big">
+            <div className="num">{total}</div>
+            <div className="cap">bài giảng sẽ được tạo</div>
+            <div className="formula">{selCount} tiết × {chosen.length} loại</div>
+          </div>
+          {types.has('baitap') && (
+            <div className="panel" style={{marginTop:16}}>
+              <h4><Icon name="puzzle" size={16}/> Bài tập</h4>
+              <div className="kv"><span className="k">Mức độ</span><span className="v">{cfg.baitap.mucdo}</span></div>
+              <div className="kv"><span className="k">Câu hỏi / tiết</span><span className="v">{cfg.baitap.chon+cfg.baitap.sapxep+cfg.baitap.noi} câu</span></div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { TYPES, defaultCfg, Step1, Step2, Step3, Step4 });
+
+</script>
+<script type="text/babel">
+const { useState, useMemo, useEffect, useRef } = React;
+
+// derived data globals
+window.WEEKS = window.PPCT;
+window.TOTAL_ENTRIES = WEEKS.reduce((a,w)=>a+w.entries.length,0);
+
+// ---------- Top nav ----------
+function TopNav(){
+  return (
+    <div className="topnav">
+      <div className="brand">Tool editor</div>
+      <nav className="nav-links">
+        <a href="#">Quản lý <Icon name="chevDown" size={14}/></a>
+        <a href="#">Mã kích hoạt</a>
+        <a href="#">Sự kiện</a>
+        <a href="#">Cài đặt tài khoản</a>
+        <a href="#">PCNL/NDCD <Icon name="chevDown" size={14}/></a>
+      </nav>
+      <div className="nav-spacer"></div>
+      <div className="nav-user"><span className="avatar"><Icon name="reader" size={16}/></span>Vườn Tri Thức Việt <Icon name="chevDown" size={14}/></div>
+    </div>
+  );
+}
+
+// ---------- List screen ----------
+function ListScreen({rows, onOpenAI}){
+  const [sel, setSel] = useState(new Set());
+  const allOn = rows.length>0 && sel.size===rows.length;
+  return (
+    <div className="page">
+      <div className="crumbs"><a href="#">App</a> / <a href="#">Con Sáng Tạo PCNL V2</a> / <a href="#">Test Game</a></div>
+      <h1 className="page-title">Danh sách tuần</h1>
+
+      <div className="toolbar">
+        <button className="btn"><Icon name="back" size={16}/>Quay lại</button>
+        <button className="btn btn-primary"><Icon name="plus" size={16}/>Thêm mới</button>
+        <button className="btn btn-ai btn-lg" onClick={onOpenAI}><Icon name="sparkles" size={17} fill/>Tạo bằng AI</button>
+        <button className="btn-icon"><Icon name="trash" size={18}/></button>
+        <button className="btn-icon round"><Icon name="folder" size={16}/></button>
+      </div>
+
+      <div className="filters">
+        <div className="field">
+          <select className="select" defaultValue="Test Game"><option>Test Game</option><option>Tuần học chính khoá</option></select>
+          <span className="chev"><Icon name="chevDown" size={16}/></span>
+        </div>
+        <div className="field">
+          <input className="input" placeholder="Tìm kiếm"/>
+          <span className="srch"><Icon name="search" size={16}/></span>
+        </div>
+        <button className="btn">Xóa lọc</button>
+      </div>
+
+      <table className="tbl">
+        <thead><tr>
+          <th style={{width:36}}><span onClick={()=>setSel(allOn?new Set():new Set(rows.map((_,i)=>i)))}><Check on={allOn}/></span></th>
+          <th style={{width:54}}>STT</th><th>Tiêu đề</th><th style={{width:220}}>Số lượng</th><th style={{width:120}}></th>
+        </tr></thead>
+        <tbody>
+          {rows.map((r,i)=>(
+            <tr key={i}>
+              <td><span onClick={()=>setSel(s=>{const n=new Set(s);n.has(i)?n.delete(i):n.add(i);return n;})}><Check on={sel.has(i)}/></span></td>
+              <td className="muted">{i+1}</td>
+              <td><div style={{display:'flex',alignItems:'center',gap:14}}>
+                <span className="thumb"/><span className="row-title">{r.title}</span>
+                {r.ai && <span className="tc-tag" style={{background:'#eef0ff',color:'#5b54f0',display:'inline-flex',alignItems:'center',gap:4}}><Icon name="sparkles" size={11} fill/>AI</span>}
+              </div></td>
+              <td className="muted">{r.count} bài</td>
+              <td><div style={{display:'flex',gap:10,justifyContent:'flex-end'}}>
+                <button className="btn-icon" style={{color:'var(--blue-600)'}}><Icon name="eye" size={18}/></button>
+                <button className="btn-icon round" style={{borderColor:'#e0e3e8',background:'#eef0f3'}}><Icon name="dots" size={16}/></button>
+              </div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="pager"><span className="page-arrow"><Icon name="chevLeft" size={18}/></span>
+        <span className="page-num">1</span><span className="page-arrow"><Icon name="chevRight" size={18}/></span>
+        <button className="btn-icon round" style={{borderColor:'#e0e3e8'}}><Icon name="plus" size={16}/></button>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Accordion item ----------
+const STEP_DEFS = [
+  {title:'Nguồn dữ liệu', desc:'Sách & file phân phối chương trình'},
+  {title:'Chọn tiết học', desc:'Chọn các tiết cần tạo bài giảng'},
+  {title:'Loại bài giảng', desc:'Bài đọc / Sách nói / Video / Bài tập'},
+  {title:'Xác nhận & tạo', desc:'Kiểm tra và bắt đầu tạo bằng AI'},
+];
+function AccItem({index, open, done, locked, summary, onHeader, children}){
+  const def = STEP_DEFS[index];
+  return (
+    <div className={'acc-item'+(open?' open':'')+(done?' done':'')+(locked?' locked':'')}>
+      <button className="acc-head" onClick={()=>!locked && onHeader(index)} disabled={locked}>
+        <span className="acc-dot">{done && !open ? <Icon name="check" size={16} stroke={3}/> : index+1}</span>
+        <div className="acc-head-main">
+          <div className="acc-title">{def.title}</div>
+          {open ? <div className="acc-summary alt">{def.desc}</div>
+            : <div className="acc-summary">{summary}</div>}
+        </div>
+        {done && !open && <span className="acc-edit"><Icon name="edit" size={14}/>Sửa</span>}
+        {locked && <span className="acc-lock"><Icon name="lock" size={14}/></span>}
+        {!locked && <span className="acc-caret"><Icon name="chevDown" size={18}/></span>}
+      </button>
+      {open && <div className="acc-body">{children}</div>}
+    </div>
+  );
+}
+
+// ---------- Wizard shell (vertical accordion) ----------
+function Wizard({onClose, onFinish}){
+  const allKeys = useMemo(()=>WEEKS.flatMap((w,wi)=>w.entries.map((_,ei)=>wi+'-'+ei)),[]);
+  const [openStep, setOpenStep] = useState(0);
+  const [maxReached, setMaxReached] = useState(0);
+  const [src, setSrc] = useState({book:null, ppct:null});
+  const [selected, setSelected] = useState(new Set(allKeys)); // default ALL
+  const [openWeeks, setOpenWeeks] = useState(new Set([0]));
+  const [types, setTypes] = useState(new Set(['baidoc']));
+  const [cfg, setCfg] = useState(defaultCfg);
+  const [phase, setPhase] = useState('review'); // review | gen | done
+  const [progress, setProgress] = useState(0);
+  const [genList, setGenList] = useState([]);
+
+  const chosenTypes = TYPES.filter(t=>types.has(t.id));
+  const total = selected.size*chosenTypes.length;
+  const busy = phase==='gen';
+
+  // summaries shown on collapsed/completed headers
+  const summaries = [
+    src.ppct ? `Tiếng Việt · Lớp 2 — ${src.book?'SGK + ':''}File PPCT` : 'Chưa chọn nguồn dữ liệu',
+    `Đã chọn ${selected.size}/${allKeys.length} tiết`,
+    chosenTypes.length ? chosenTypes.map(t=>t.name).join(' · ') : 'Chưa chọn loại bài giảng',
+    `${total} bài giảng sẽ được tạo`,
+  ];
+
+  const canContinue = [ !!src.ppct, selected.size>0, types.size>0, true ];
+
+  const goHeader = i => { if(!busy) setOpenStep(i); };
+  const advance = i => { setMaxReached(m=>Math.max(m, i+1)); setOpenStep(i+1); };
+
+  const startGen = ()=>{
+    const items=[];
+    const selArr=[...selected].slice(0,6);
+    selArr.forEach(k=>{
+      const [wi,ei]=k.split('-').map(Number); const e=WEEKS[wi].entries[ei];
+      chosenTypes.forEach(t=> items.push({label:t.name+': '+e.name, icon:t.icon, color:t.color, status:'wait'}));
+    });
+    if(selected.size>6) items.push({label:`… và ${total-items.length} bài giảng khác`, icon:'layers', color:'#64748b', status:'wait'});
+    setGenList(items); setPhase('gen'); setProgress(4);
+    let i=0;
+    const tick=()=>{
+      setGenList(list=>list.map((g,idx)=> idx<i?{...g,status:'done'}: idx===i?{...g,status:'run'}:g));
+      setProgress(Math.min(98, Math.round(((i+1)/items.length)*100)));
+      i++;
+      if(i<=items.length){ setTimeout(tick, 520); }
+      else { setProgress(100); setGenList(list=>list.map(g=>({...g,status:'done'}))); setTimeout(()=>setPhase('done'),400); }
+    };
+    setTimeout(tick,400);
+  };
+
+  // action row inside each accordion body
+  const Actions = ({index})=>{
+    if(index<3){
+      return (
+        <div className="acc-actions">
+          {index>0 ? <button className="btn btn-ghost" onClick={()=>setOpenStep(index-1)}><Icon name="chevLeft" size={16}/>Quay lại</button> : <span/>}
+          <div style={{display:'flex',alignItems:'center',gap:16}}>
+            {index===1 && <span className="foot-info">Đã chọn <b>{selected.size}</b> tiết</span>}
+            {index===2 && <span className="foot-info">Sẽ tạo <b>{total}</b> bài giảng</span>}
+            <button className="btn btn-primary btn-lg" disabled={!canContinue[index]} onClick={()=>advance(index)}>
+              Tiếp tục<Icon name="chevRight" size={16}/>
+            </button>
+          </div>
+        </div>
+      );
+    }
+    // step 3
+    if(phase==='review') return (
+      <div className="acc-actions">
+        <button className="btn btn-ghost" onClick={()=>setOpenStep(2)}><Icon name="chevLeft" size={16}/>Quay lại</button>
+        <button className="btn btn-ai btn-lg" disabled={total===0} onClick={startGen}>
+          <Icon name="sparkles" size={16} fill/>Bắt đầu tạo {total} bài
+        </button>
+      </div>
+    );
+    if(phase==='gen') return (
+      <div className="acc-actions" style={{justifyContent:'flex-end'}}>
+        <button className="btn btn-lg" disabled><span className="spin" style={{marginRight:6}}/>Đang tạo…</button>
+      </div>
+    );
+    return (
+      <div className="acc-actions" style={{justifyContent:'center'}}>
+        <button className="btn btn-primary btn-lg" onClick={()=>onFinish(total)}><Icon name="check" size={16} stroke={3}/>Hoàn tất</button>
+      </div>
+    );
+  };
+
+  return (
+    <div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget && !busy) onClose();}}>
+      <div className="wizard">
+        <div className="wz-head">
+          <div className="wz-title">
+            <span className="spark"><Icon name="sparkles" size={20} fill/></span>
+            <div><h2>Tạo bài học & câu hỏi bằng AI</h2>
+              <p>Tiếng Việt · Lớp 2 — từ file phân phối chương trình</p></div>
+          </div>
+          <button className="wz-close" onClick={onClose} disabled={busy}><Icon name="x" size={18}/></button>
+        </div>
+
+        <div className="wz-body acc-scroll">
+          <div className="acc">
+            <AccItem index={0} open={openStep===0} done={maxReached>0} locked={false} summary={summaries[0]} onHeader={goHeader}>
+              <Step1 src={src} setSrc={setSrc}/>
+              <Actions index={0}/>
+            </AccItem>
+
+            <AccItem index={1} open={openStep===1} done={maxReached>1} locked={maxReached<1} summary={summaries[1]} onHeader={goHeader}>
+              <Step2 selected={selected} setSelected={setSelected} openWeeks={openWeeks} setOpenWeeks={setOpenWeeks}/>
+              <Actions index={1}/>
+            </AccItem>
+
+            <AccItem index={2} open={openStep===2} done={maxReached>2} locked={maxReached<2} summary={summaries[2]} onHeader={goHeader}>
+              <Step3 types={types} setTypes={setTypes} cfg={cfg} setCfg={setCfg}/>
+              <Actions index={2}/>
+            </AccItem>
+
+            <AccItem index={3} open={openStep===3} done={phase==='done'} locked={maxReached<3} summary={summaries[3]} onHeader={goHeader}>
+              <Step4 selCount={selected.size} types={types} cfg={cfg} phase={phase} progress={progress} genList={genList}/>
+              <Actions index={3}/>
+            </AccItem>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Root ----------
+function App(){
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState([
+    {title:'Test ký tự các dạng game', count:7},
+    {title:'tuần 2', count:1},
+  ]);
+  const finish = (n)=>{
+    setOpen(false);
+    setRows(r=>[{title:'Tiếng Việt 2 — Bài giảng AI', count:n, ai:true}, ...r]);
+  };
+  return (
+    <div className="app">
+      <TopNav/>
+      <ListScreen rows={rows} onOpenAI={()=>setOpen(true)}/>
+      {open && <Wizard onClose={()=>setOpen(false)} onFinish={finish}/>}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+</script>
+</body>
+</html>
